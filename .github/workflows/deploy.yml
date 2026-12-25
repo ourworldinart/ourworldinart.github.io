@@ -43,18 +43,20 @@ jobs:
       - name: Check out published branch
         uses: actions/checkout@v4
         with:
+          repository: ourworldinart/ourworldinart.github.io
           ref: gh-pages
+          token: ${{ github.token }}
           path: published
           fetch-depth: 0
 
       - name: Replace published site files
-        working-directory: published
+        working-directory: ${{ github.workspace }}/published
         run: |
           find . -mindepth 1 -maxdepth 1 ! -name .github -exec rm -rf -- {} +
           cp -R ../source/dist/. .
 
       - name: Publish site files
-        working-directory: published
+        working-directory: ${{ github.workspace }}/published
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
